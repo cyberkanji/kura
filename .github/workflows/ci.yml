@@ -1,0 +1,41 @@
+name: ci
+
+# The archive format is the contract: a build that compiles on one OS and not
+# the others is not finished. Tests are local-only -- no network, no HF token,
+# no model -- so this runs on every push and is fast enough to trust.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: test
+        run: cargo test --locked
+
+      - name: build
+        run: cargo build --locked --release
+
+      - name: smoke
+        run: cargo run --locked --release -- --help

@@ -1,0 +1,29 @@
+[package]
+name = "kura"
+version = "0.1.0"
+edition = "2024"
+authors = ["kanji <kanji.cc>"]
+description = "Cold storage for Hugging Face models: pin the commit, verify the hash, compress it, keep it."
+license = "MIT"
+repository = "https://github.com/cyberkanji/kura"
+readme = "README.md"
+keywords = ["huggingface", "cold-storage", "archive", "zstd", "models"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+futures = "0.3"
+globset = "0.4"
+hf-hub = "=1.0.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tar = "0.4"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
+zstd = { version = "0.13", features = ["zstdmt"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

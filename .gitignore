@@ -1,0 +1,7 @@
+/target/
+/vault/
+/restored/
+*.tar.zst
+.env
+.env.*
+.DS_Store
